@@ -1,4 +1,4 @@
-!/usr/bin/env sh
+#!/usr/bin/env sh
 
 # abort on errors
 set -e
@@ -20,10 +20,8 @@ git checkout -B main
 git add -A
 git commit -m 'deploy'
 
-# if you are deploying to https://<USERNAME>.github.io
-# git push -f git@github.com:jairocket/jairocket.github.io.git main
-
-# if you are deploying to https://<USERNAME>.github.io/<REPO>
-git push -f git@github.com:jairocket/jairocket.github.io.git main
+# GitHub Pages serves the site from the gh-pages branch of this repo.
+# Never push the build to main: that is where the source code lives.
+git push -f git@github.com:jairocket/jairocket.github.io.git main:gh-pages
 
 cd -
