@@ -3,6 +3,9 @@
 # abort on errors
 set -e
 
+# remove the previous build so the deploy commit always has content
+rm -rf dist
+
 # build
 npm run build
 
